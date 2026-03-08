@@ -1,0 +1,33 @@
+# cfg-finder
+
+# Global
+# editor = "vim"
+# prefer_history = true  # skip dropdown, use last-chosen config
+# max_config_depth = 2
+# search_platform_defaults = true
+# builtins = false  # use built-in tool mappings
+# config_roots = ["~/.config", "~/Library/Application Support"]
+
+# OS override (linux, macos, windows)
+# [windows]
+# config_roots = ["%APPDATA%", "%LOCALAPPDATA%"]
+
+# Aliases: shorthand -> canonical tool name
+# [aliases]
+# g = "git"
+
+# Tool: paths, primary_config (preselection), editor, search_platform_defaults, prefer_history
+# [tools.zsh]
+# paths = ["~/.zshrc", "~/.zshenv"]
+# primary_config = "~/.zshrc"
+# prefer_history = false  # override global for this tool
+# editor = "nvim"
+# [tools.zsh.windows]
+# paths = ["%USERPROFILE%\\.zshrc", "%USERPROFILE%\\.zshenv"]
+# primary_config = "%USERPROFILE%\\.zshrc"
+
+# Tool with multiple binaries (bins)
+# [tools.postgres]
+# bins = ["psql", "pg_dump", "pg_restore"]
+# paths = ["~/.config/pg/psqlrc", "~/.psqlrc"]
+# primary_config = "~/.config/pg/psqlrc"

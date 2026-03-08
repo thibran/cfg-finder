@@ -1,0 +1,103 @@
+# Shells and shell-related config files.
+
+[[tools]]
+display_name = "Bash"
+name = "bash"
+env_var = ""
+[tools.paths]
+linux = ["~/.bashrc"]
+macos = ["~/.bashrc", "~/.bash_profile"]
+windows = []
+
+[[tools]]
+display_name = "Zsh"
+name = "zsh"
+env_var = "ZDOTDIR"
+[tools.paths]
+linux = ["~/.zshrc", "~/.zshenv"]
+macos = ["~/.zshrc", "~/.zshenv", "~/.zprofile"]
+windows = ["%USERPROFILE%\\.zshrc"]
+
+[[tools]]
+display_name = "Fish Shell"
+name = "fish"
+env_var = ""
+[tools.paths]
+linux = ["~/.config/fish/config.fish"]
+macos = ["~/.config/fish/config.fish"]
+windows = ["~/.config/fish/config.fish"]
+
+[[tools]]
+display_name = "KornShell (ksh)"
+name = "ksh"
+env_var = "ENV"  # typically points at ~/.kshrc
+[tools.paths]
+linux = ["~/.kshrc"]
+macos = ["~/.kshrc"]
+windows = ["~/.kshrc"]
+
+[[tools]]
+display_name = "TENEX C Shell (tcsh)"
+name = "tcsh"
+env_var = ""
+[tools.paths]
+linux = ["~/.tcshrc", "~/.cshrc"]
+macos = ["~/.tcshrc", "~/.cshrc"]
+windows = ["~/.tcshrc"]
+
+[[tools]]
+display_name = "Nushell"
+name = "nushell"
+alias_list = ["nu"]
+env_var = ""
+[tools.paths]
+linux = ["~/.config/nushell/config.nu", "~/.config/nushell/env.nu"]
+macos = ["~/.config/nushell/config.nu", "~/.config/nushell/env.nu"]
+windows = ["%APPDATA%\\nushell\\config.nu", "%APPDATA%\\nushell\\env.nu"]
+
+[[tools]]
+display_name = "Xonsh"
+name = "xonsh"
+env_var = "XONSHRC"
+[tools.paths]
+linux = ["~/.xonshrc", "~/.config/xonsh/rc.xsh"]
+macos = ["~/.xonshrc", "~/.config/xonsh/rc.xsh"]
+windows = ["%USERPROFILE%\\.xonshrc", "%USERPROFILE%\\.config\\xonsh\\rc.xsh"]
+
+[[tools]]
+display_name = "Elvish"
+name = "elvish"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/elvish/rc.elv", "~/.config/elvish/rc.elv", "~/.elvish/rc.elv"]
+macos = ["$XDG_CONFIG_HOME/elvish/rc.elv", "~/.config/elvish/rc.elv", "~/.elvish/rc.elv"]
+windows = ["%APPDATA%\\elvish\\rc.elv"]
+
+[[tools]]
+display_name = "Starship Prompt"
+name = "starship"
+env_var = "STARSHIP_CONFIG"
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/starship/config.toml", "~/.config/starship/config.toml", "~/.config/starship.toml"]
+macos = ["$XDG_CONFIG_HOME/starship/config.toml", "~/.config/starship/config.toml", "~/.config/starship.toml"]
+windows = ["%APPDATA%\\starship\\config.toml"]
+
+[[tools]]
+display_name = "Powerlevel10k"
+name = "powerlevel10k"
+alias_list = ["p10k"]
+env_var = ""
+[tools.paths]
+linux = ["~/.p10k.zsh"]
+macos = ["~/.p10k.zsh"]
+windows = ["%USERPROFILE%\\.p10k.zsh"]
+
+[[tools]]
+display_name = "Direnv"
+name = "direnv"
+env_var = ""
+[tools.paths]
+linux = ["~/.config/direnv/direnv.toml"]
+macos = ["~/.config/direnv/direnv.toml"]
+windows = ["%APPDATA%\\direnv\\direnv.toml"]
+

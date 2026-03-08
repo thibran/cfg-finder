@@ -1,0 +1,37 @@
+[package]
+name = "cfg-finder"
+version = "0.1.0"
+edition = "2024"
+authors = ["Thibaut Brandscheid"]
+description = "Find and open config files of arbitrary programs."
+license = "MIT"
+
+[[bin]]
+name = "cfg"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0"
+clap = { version = "4.5", features = ["derive", "cargo", "color", "env"] }
+clap_complete = "4.5"
+clap_complete_nushell = "4.5"
+crossterm = "0.28"
+directories = "5.0"
+ignore = "0.4"
+ratatui = "0.28"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+strsim = "0.11"
+toml = "0.8"
+
+[dev-dependencies]
+tempfile = "3.26"
+
+[build-dependencies]
+vergen-gitcl = { version = "9.1.0", features = ["build", "cargo", "rustc"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = "debuginfo"
+panic = "abort"

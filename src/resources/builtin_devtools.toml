@@ -1,0 +1,274 @@
+# Developer tooling and package managers.
+
+[[tools]]
+display_name = "Cargo (Rust)"
+name = "cargo"
+alias_list = []
+env_var = "CARGO_HOME"
+[tools.paths]
+linux = ["$CARGO_HOME/config.toml", "~/.cargo/config.toml"]
+macos = ["$CARGO_HOME/config.toml", "~/.cargo/config.toml"]
+windows = ["%USERPROFILE%\\.cargo\\config.toml"]
+
+[[tools]]
+display_name = "npm"
+name = "npm"
+env_var = ""
+[tools.paths]
+linux = ["~/.npmrc"]
+macos = ["~/.npmrc"]
+windows = ["%USERPROFILE%\\.npmrc"]
+
+[[tools]]
+display_name = "pip"
+name = "pip"
+env_var = "PIP_CONFIG_FILE"
+[tools.paths]
+linux = ["~/.config/pip/pip.conf"]
+macos = ["~/Library/Application Support/pip/pip.conf", "~/.config/pip/pip.conf"]
+windows = ["%APPDATA%\\pip\\pip.ini"]
+
+[[tools]]
+display_name = "Poetry"
+name = "poetry"
+env_var = ""
+[tools.paths]
+linux = ["~/.config/pypoetry/config.toml"]
+macos = ["~/.config/pypoetry/config.toml"]
+windows = ["%APPDATA%\\pypoetry\\config.toml"]
+
+[[tools]]
+display_name = "Docker CLI"
+name = "docker"
+env_var = "DOCKER_CONFIG"
+[tools.paths]
+linux = ["$DOCKER_CONFIG/config.json", "~/.docker/config.json"]
+macos = ["$DOCKER_CONFIG/config.json", "~/.docker/config.json"]
+windows = ["%USERPROFILE%\\.docker\\config.json"]
+
+[[tools]]
+display_name = "kubectl"
+name = "kubectl"
+env_var = "KUBECONFIG"
+[tools.paths]
+linux = ["~/.kube/config"]
+macos = ["~/.kube/config"]
+windows = ["%USERPROFILE%\\.kube\\config"]
+
+[[tools]]
+display_name = "Terraform CLI"
+name = "terraform"
+env_var = "TF_CLI_CONFIG_FILE"
+[tools.paths]
+linux = ["~/.terraformrc"]
+macos = ["~/.terraformrc"]
+windows = ["%APPDATA%\\terraform.rc"]
+
+[[tools]]
+display_name = "pnpm"
+name = "pnpm"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/pnpm/rc", "~/.config/pnpm/rc", "~/.npmrc"]
+macos = ["$XDG_CONFIG_HOME/pnpm/rc", "~/.config/pnpm/rc", "~/.npmrc", "~/Library/Preferences/pnpm/rc"]
+windows = ["%LOCALAPPDATA%\\pnpm\\config\\rc", "%USERPROFILE%\\.npmrc"]
+
+[[tools]]
+display_name = "Yarn (classic)"
+name = "yarn"
+env_var = ""
+[tools.paths]
+linux = ["~/.yarnrc"]
+macos = ["~/.yarnrc"]
+windows = ["%USERPROFILE%\\.yarnrc"]
+
+[[tools]]
+display_name = "Yarn (Berry / v2+)"
+name = "yarn-berry"
+short = "yarn"
+env_var = ""
+[tools.paths]
+linux = ["~/.yarnrc.yml", "~/.config/yarn/.yarnrc.yml"]
+macos = ["~/.yarnrc.yml", "~/.config/yarn/.yarnrc.yml"]
+windows = ["%USERPROFILE%\\.yarnrc.yml"]
+
+[[tools]]
+display_name = "Bun"
+name = "bun"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/.bunfig.toml", "~/.bunfig.toml"]
+macos = ["$XDG_CONFIG_HOME/.bunfig.toml", "~/.bunfig.toml"]
+windows = ["%USERPROFILE%\\.bunfig.toml"]
+
+[[tools]]
+display_name = "Gradle"
+name = "gradle"
+env_var = "GRADLE_USER_HOME"
+[tools.paths]
+linux = ["$GRADLE_USER_HOME/gradle.properties", "~/.gradle/gradle.properties"]
+macos = ["$GRADLE_USER_HOME/gradle.properties", "~/.gradle/gradle.properties"]
+windows = ["%GRADLE_USER_HOME%\\gradle.properties", "%USERPROFILE%\\.gradle\\gradle.properties"]
+
+[[tools]]
+display_name = "just"
+name = "just"
+env_var = ""
+[tools.paths]
+linux = ["~/.justfile", "~/justfile", "~/.config/just/justfile"]
+macos = ["~/.justfile", "~/justfile", "~/.config/just/justfile"]
+windows = ["%USERPROFILE%\\.justfile", "%USERPROFILE%\\justfile", "%APPDATA%\\just\\justfile"]
+
+[[tools]]
+display_name = "Apache Maven"
+name = "mvn"
+env_var = "MAVEN_USER_HOME"
+[tools.paths]
+linux = ["$MAVEN_USER_HOME/settings.xml", "~/.m2/settings.xml"]
+macos = ["$MAVEN_USER_HOME/settings.xml", "~/.m2/settings.xml"]
+windows = ["%MAVEN_USER_HOME%\\settings.xml", "%USERPROFILE%\\.m2\\settings.xml"]
+
+[[tools]]
+display_name = "sbt (Scala Build Tool)"
+name = "sbt"
+env_var = ""
+[tools.paths]
+linux = ["~/.sbt"]
+macos = ["~/.sbt"]
+windows = ["%USERPROFILE%\\.sbt"]
+
+[[tools]]
+display_name = "Leiningen"
+name = "lein"
+env_var = ""
+[tools.paths]
+linux = ["~/.lein/profiles.clj"]
+macos = ["~/.lein/profiles.clj"]
+windows = ["%USERPROFILE%\\.lein\\profiles.clj"]
+
+[[tools]]
+display_name = "Clojure CLI / tools.deps"
+name = "clojure"
+env_var = ""
+[tools.paths]
+linux = ["~/.clojure/deps.edn"]
+macos = ["~/.clojure/deps.edn"]
+windows = ["%USERPROFILE%\\.clojure\\deps.edn"]
+
+[[tools]]
+display_name = "Pylint"
+name = "pylint"
+env_var = "PYLINTRC"
+[tools.paths]
+linux = ["$PYLINTRC", "~/.pylintrc", "~/.config/pylintrc"]
+macos = ["$PYLINTRC", "~/.pylintrc", "~/.config/pylintrc"]
+windows = ["%PYLINTRC%", "%USERPROFILE%\\.pylintrc"]
+
+[[tools]]
+display_name = "mypy"
+name = "mypy"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/mypy/config", "~/.config/mypy/config", "~/.mypy.ini"]
+macos = ["$XDG_CONFIG_HOME/mypy/config", "~/.config/mypy/config", "~/.mypy.ini"]
+windows = ["%USERPROFILE%\\.mypy.ini"]
+
+[[tools]]
+display_name = "IPython"
+name = "ipython"
+env_var = "IPYTHONDIR"
+[tools.paths]
+linux = ["$IPYTHONDIR/profile_default/ipython_config.py", "~/.ipython/profile_default/ipython_config.py"]
+macos = ["$IPYTHONDIR/profile_default/ipython_config.py", "~/.ipython/profile_default/ipython_config.py"]
+windows = ["%IPYTHONDIR%\\profile_default\\ipython_config.py", "%USERPROFILE%\\.ipython\\profile_default\\ipython_config.py"]
+
+[[tools]]
+display_name = "ptpython"
+name = "ptpython"
+env_var = ""
+[tools.paths]
+linux = ["~/.config/ptpython/config.py"]
+macos = ["~/Library/Application Support/ptpython/config.py", "~/.config/ptpython/config.py"]
+windows = ["%APPDATA%\\ptpython\\config.py"]
+
+[[tools]]
+display_name = "Black"
+name = "black"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/black", "~/.config/black"]
+macos = ["$XDG_CONFIG_HOME/black", "~/.config/black"]
+windows = ["%USERPROFILE%\\.black"]
+
+[[tools]]
+display_name = "tox"
+name = "tox"
+env_var = "TOX_USER_CONFIG_FILE"
+[tools.paths]
+linux = ["$TOX_USER_CONFIG_FILE", "~/.config/tox/config.ini"]
+macos = ["$TOX_USER_CONFIG_FILE", "~/.config/tox/config.ini"]
+windows = ["%TOX_USER_CONFIG_FILE%", "%USERPROFILE%\\.config\\tox\\config.ini"]
+
+[[tools]]
+display_name = "GitHub CLI"
+name = "gh"
+env_var = "GH_CONFIG_DIR"
+[tools.paths]
+linux = ["$GH_CONFIG_DIR/config.yml", "$XDG_CONFIG_HOME/gh/config.yml", "~/.config/gh/config.yml"]
+macos = ["$GH_CONFIG_DIR/config.yml", "$XDG_CONFIG_HOME/gh/config.yml", "~/.config/gh/config.yml"]
+windows = ["%GH_CONFIG_DIR%\\config.yml", "%APPDATA%\\GitHub CLI\\config.yml"]
+
+[[tools]]
+display_name = "AWS CLI"
+name = "aws"
+env_var = "AWS_CONFIG_FILE"
+[tools.paths]
+linux = ["$AWS_CONFIG_FILE", "~/.aws/config"]
+macos = ["$AWS_CONFIG_FILE", "~/.aws/config"]
+windows = ["%AWS_CONFIG_FILE%", "%USERPROFILE%\\.aws\\config"]
+
+[[tools]]
+display_name = "K9s (Kubernetes CLI)"
+name = "k9s"
+env_var = "K9S_CONFIG_DIR"
+[tools.paths]
+linux = ["$K9S_CONFIG_DIR/config.yaml", "$XDG_CONFIG_HOME/k9s/config.yaml", "~/.config/k9s/config.yaml"]
+macos = ["$K9S_CONFIG_DIR/config.yaml", "~/Library/Application Support/k9s/config.yaml", "~/.config/k9s/config.yaml"]
+windows = ["%K9S_CONFIG_DIR%\\config.yaml", "%LOCALAPPDATA%\\k9s\\config.yaml"]
+
+[[tools]]
+display_name = "Ansible"
+name = "ansible"
+env_var = "ANSIBLE_CONFIG"
+[tools.paths]
+linux = ["$ANSIBLE_CONFIG", "~/.ansible.cfg"]
+macos = ["$ANSIBLE_CONFIG", "~/.ansible.cfg"]
+windows = ["%ANSIBLE_CONFIG%"]
+
+[[tools]]
+display_name = "Conan (C/C++ packages)"
+name = "conan"
+env_var = "CONAN_HOME"
+[tools.paths]
+linux = ["$CONAN_HOME/global.conf", "~/.conan2/global.conf"]
+macos = ["$CONAN_HOME/global.conf", "~/.conan2/global.conf"]
+windows = ["%CONAN_HOME%\\global.conf", "%USERPROFILE%\\.conan2\\global.conf"]
+
+[[tools]]
+display_name = "Stack (Haskell)"
+name = "stack"
+env_var = "STACK_GLOBAL_CONFIG"
+[tools.paths]
+linux = ["$STACK_GLOBAL_CONFIG", "$XDG_CONFIG_HOME/stack/config.yaml", "~/.config/stack/config.yaml", "~/.stack/config.yaml"]
+macos = ["$STACK_GLOBAL_CONFIG", "$XDG_CONFIG_HOME/stack/config.yaml", "~/.config/stack/config.yaml", "~/.stack/config.yaml"]
+windows = ["%STACK_GLOBAL_CONFIG%", "%APPDATA%\\stack\\config.yaml"]
+
+[[tools]]
+display_name = "Cabal (Haskell)"
+name = "cabal"
+env_var = "CABAL_CONFIG"
+[tools.paths]
+linux = ["$CABAL_CONFIG", "~/.cabal/config"]
+macos = ["$CABAL_CONFIG", "~/.cabal/config"]
+windows = ["%CABAL_CONFIG%", "%APPDATA%\\cabal\\config"]
+

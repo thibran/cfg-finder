@@ -1,0 +1,472 @@
+# Miscellaneous CLI tools with clear user config files.
+
+[[tools]]
+display_name = "OpenSSH (ssh)"
+name = "ssh"
+env_var = "SSH_CONFIG"
+[tools.paths]
+linux = ["~/.ssh/config"]
+macos = ["~/.ssh/config"]
+windows = ["%USERPROFILE%\\.ssh\\config"]
+
+[[tools]]
+display_name = "wget"
+name = "wget"
+env_var = "WGETRC"
+[tools.paths]
+linux = ["~/.wgetrc"]
+macos = ["~/.wgetrc"]
+windows = ["%USERPROFILE%\\.wgetrc"]
+
+[[tools]]
+display_name = "curl"
+name = "curl"
+env_var = "CURL_HOME"
+[tools.paths]
+linux = ["~/.curlrc"]
+macos = ["~/.curlrc"]
+windows = ["%USERPROFILE%\\.curlrc"]
+
+[[tools]]
+display_name = "bat"
+name = "bat"
+env_var = ""
+[tools.paths]
+linux = ["~/.config/bat/config"]
+macos = ["~/.config/bat/config"]
+windows = ["%APPDATA%\\bat\\config"]
+
+[[tools]]
+display_name = "btop"
+name = "btop"
+env_var = ""
+[tools.paths]
+linux = ["~/.config/btop/btop.conf"]
+macos = ["~/.config/btop/btop.conf"]
+windows = ["~/.config/btop/btop.conf"]
+
+[[tools]]
+display_name = "htop"
+name = "htop"
+env_var = ""
+[tools.paths]
+linux = ["~/.config/htop/htoprc"]
+macos = ["~/.config/htop/htoprc"]
+windows = ["~/.config/htop/htoprc"]
+
+[[tools]]
+display_name = "jq"
+name = "jq"
+env_var = ""
+[tools.paths]
+linux = ["~/.jq"]
+macos = ["~/.jq"]
+windows = ["%USERPROFILE%\\.jq"]
+
+[[tools]]
+display_name = "Lazygit"
+name = "lazygit"
+env_var = ""
+[tools.paths]
+linux = ["~/.config/lazygit/config.yml"]
+macos = ["~/Library/Application Support/lazygit/config.yml", "~/.config/lazygit/config.yml"]
+windows = ["%LOCALAPPDATA%\\lazygit\\config.yml", "%APPDATA%\\lazygit\\config.yml"]
+
+[[tools]]
+display_name = "GnuPG"
+name = "gpg"
+env_var = "GNUPGHOME"
+[tools.paths]
+linux = ["~/.gnupg/gpg.conf"]
+macos = ["~/.gnupg/gpg.conf"]
+windows = ["%APPDATA%\\gnupg\\gpg.conf"]
+
+[[tools]]
+display_name = "rclone"
+name = "rclone"
+env_var = "RCLONE_CONFIG"
+[tools.paths]
+linux = ["~/.config/rclone/rclone.conf"]
+macos = ["~/.config/rclone/rclone.conf"]
+windows = ["%APPDATA%\\rclone\\rclone.conf", "%USERPROFILE%\\.config\\rclone\\rclone.conf"]
+
+[[tools]]
+display_name = "broot"
+name = "broot"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/broot/conf.toml", "~/.config/broot/conf.toml"]
+macos = ["$XDG_CONFIG_HOME/broot/conf.toml", "~/.config/broot/conf.toml"]
+windows = ["%APPDATA%\\broot\\conf.toml"]
+
+[[tools]]
+display_name = "SBCL (Steel Bank Common Lisp)"
+name = "sbcl"
+env_var = ""
+[tools.paths]
+linux = ["~/.sbclrc"]
+macos = ["~/.sbclrc"]
+windows = ["%USERPROFILE%\\.sbclrc"]
+
+[[tools]]
+display_name = "GNU Guile"
+name = "guile"
+env_var = ""
+[tools.paths]
+linux = ["~/.guile"]
+macos = ["~/.guile"]
+windows = ["%USERPROFILE%\\.guile"]
+
+[[tools]]
+display_name = "Chicken Scheme"
+name = "chicken-csi"
+short = "csi"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/chicken/csirc", "~/.config/chicken/csirc", "~/.csirc"]
+macos = ["$XDG_CONFIG_HOME/chicken/csirc", "~/.config/chicken/csirc", "~/.csirc"]
+windows = ["%USERPROFILE%\\.csirc"]
+
+[[tools]]
+display_name = "Gambit Scheme"
+name = "gsi"
+env_var = ""
+[tools.paths]
+linux = ["~/.gambcini"]
+macos = ["~/.gambcini"]
+windows = ["%USERPROFILE%\\.gambcini"]
+
+[[tools]]
+display_name = "Gerbil Scheme"
+name = "gxi"
+env_var = "GERBIL_PATH"
+[tools.paths]
+linux = ["~/.gerbil/init.ss"]
+macos = ["~/.gerbil/init.ss"]
+windows = ["%USERPROFILE%\\.gerbil\\init.ss"]
+
+[[tools]]
+display_name = "CLISP"
+name = "clisp"
+env_var = ""
+[tools.paths]
+linux = ["~/.clisprc.lisp"]
+macos = ["~/.clisprc.lisp"]
+windows = ["%USERPROFILE%\\.clisprc.lisp"]
+
+[[tools]]
+display_name = "Clozure CL"
+name = "ccl"
+env_var = ""
+[tools.paths]
+linux = ["~/ccl-init.lisp", "~/.ccl-init.lisp"]
+macos = ["~/ccl-init.lisp", "~/.ccl-init.lisp"]
+windows = ["%USERPROFILE%\\ccl-init.lisp", "%USERPROFILE%\\.ccl-init.lisp"]
+
+[[tools]]
+display_name = "ranger"
+name = "ranger"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/ranger/rc.conf", "~/.config/ranger/rc.conf"]
+macos = ["$XDG_CONFIG_HOME/ranger/rc.conf", "~/.config/ranger/rc.conf"]
+windows = ["%USERPROFILE%\\.config\\ranger\\rc.conf"]
+
+[[tools]]
+display_name = "lf (list files)"
+name = "lf"
+env_var = "LF_CONFIG_HOME"
+[tools.paths]
+linux = ["$LF_CONFIG_HOME/lfrc", "$XDG_CONFIG_HOME/lf/lfrc", "~/.config/lf/lfrc"]
+macos = ["$LF_CONFIG_HOME/lfrc", "$XDG_CONFIG_HOME/lf/lfrc", "~/.config/lf/lfrc"]
+windows = ["%LF_CONFIG_HOME%\\lfrc", "%APPDATA%\\lf\\lfrc"]
+
+[[tools]]
+display_name = "Yazi"
+name = "yazi"
+env_var = "YAZI_CONFIG_HOME"
+[tools.paths]
+linux = ["$YAZI_CONFIG_HOME/yazi.toml", "~/.config/yazi/yazi.toml"]
+macos = ["$YAZI_CONFIG_HOME/yazi.toml", "~/.config/yazi/yazi.toml"]
+windows = ["%YAZI_CONFIG_HOME%\\yazi.toml", "%APPDATA%\\yazi\\config\\yazi.toml"]
+
+[[tools]]
+display_name = "vifm"
+name = "vifm"
+env_var = "VIFM"
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/vifm/vifmrc", "~/.config/vifm/vifmrc", "~/.vifm/vifmrc"]
+macos = ["$XDG_CONFIG_HOME/vifm/vifmrc", "~/.config/vifm/vifmrc", "~/.vifm/vifmrc"]
+windows = ["%APPDATA%\\Vifm\\vifmrc"]
+
+[[tools]]
+display_name = "Midnight Commander"
+name = "mc"
+env_var = "MC_HOME"
+[tools.paths]
+linux = ["$MC_HOME/ini", "~/.config/mc/ini"]
+macos = ["$MC_HOME/ini", "~/.config/mc/ini"]
+windows = ["%MC_HOME%\\ini", "%USERPROFILE%\\.config\\mc\\ini"]
+
+[[tools]]
+display_name = "ripgrep"
+name = "rg"
+env_var = "RIPGREP_CONFIG_PATH"
+[tools.paths]
+linux = ["$RIPGREP_CONFIG_PATH", "~/.ripgreprc", "$XDG_CONFIG_HOME/ripgrep/config", "~/.config/ripgrep/config"]
+macos = ["$RIPGREP_CONFIG_PATH", "~/.ripgreprc", "$XDG_CONFIG_HOME/ripgrep/config", "~/.config/ripgrep/config"]
+windows = ["%RIPGREP_CONFIG_PATH%", "%USERPROFILE%\\.ripgreprc"]
+
+[[tools]]
+display_name = "Tealdeer (tldr)"
+name = "tealdeer"
+short = "tldr"
+env_var = "TEALDEER_CONFIG_DIR"
+[tools.paths]
+linux = ["$TEALDEER_CONFIG_DIR/config.toml", "$XDG_CONFIG_HOME/tealdeer/config.toml", "~/.config/tealdeer/config.toml"]
+macos = ["$TEALDEER_CONFIG_DIR/config.toml", "$XDG_CONFIG_HOME/tealdeer/config.toml", "~/.config/tealdeer/config.toml"]
+windows = ["%TEALDEER_CONFIG_DIR%\\config.toml", "%APPDATA%\\tealdeer\\config\\config.toml"]
+
+[[tools]]
+display_name = "GDB"
+name = "gdb"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/gdb/gdbinit", "~/.config/gdb/gdbinit", "~/.gdbinit"]
+macos = ["$XDG_CONFIG_HOME/gdb/gdbinit", "~/.config/gdb/gdbinit", "~/.gdbinit"]
+windows = ["%USERPROFILE%\\.gdbinit"]
+
+[[tools]]
+display_name = "LLDB"
+name = "lldb"
+env_var = ""
+[tools.paths]
+linux = ["~/.lldbinit"]
+macos = ["~/.lldbinit"]
+windows = ["%USERPROFILE%\\.lldbinit"]
+
+[[tools]]
+display_name = "Valgrind"
+name = "valgrind"
+env_var = ""
+[tools.paths]
+linux = ["~/.valgrindrc"]
+macos = ["~/.valgrindrc"]
+windows = ["%USERPROFILE%\\.valgrindrc"]
+
+[[tools]]
+display_name = "ccache"
+name = "ccache"
+env_var = "CCACHE_CONFIGPATH"
+[tools.paths]
+linux = ["$CCACHE_CONFIGPATH", "~/.ccache/ccache.conf"]
+macos = ["$CCACHE_CONFIGPATH", "~/.ccache/ccache.conf"]
+windows = ["%CCACHE_CONFIGPATH%", "%USERPROFILE%\\.ccache\\ccache.conf"]
+
+[[tools]]
+display_name = "mpv"
+name = "mpv"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/mpv/mpv.conf", "~/.config/mpv/mpv.conf"]
+macos = ["$XDG_CONFIG_HOME/mpv/mpv.conf", "~/.config/mpv/mpv.conf"]
+windows = ["%APPDATA%\\mpv\\mpv.conf"]
+
+[[tools]]
+display_name = "GHCi"
+name = "ghci"
+env_var = ""
+[tools.paths]
+linux = ["~/.ghci"]
+macos = ["~/.ghci"]
+windows = ["%APPDATA%\\ghc\\ghci.conf"]
+
+[[tools]]
+display_name = "HLint"
+name = "hlint"
+env_var = ""
+[tools.paths]
+linux = ["~/.hlint.yaml"]
+macos = ["~/.hlint.yaml"]
+windows = ["%USERPROFILE%\\.hlint.yaml"]
+
+[[tools]]
+display_name = "nsxiv"
+name = "nsxiv"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/nsxiv/", "~/.config/nsxiv/"]
+macos = ["$XDG_CONFIG_HOME/nsxiv/", "~/.config/nsxiv/"]
+windows = []
+
+[[tools]]
+display_name = "feh"
+name = "feh"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/feh/themes", "~/.config/feh/themes"]
+macos = ["$XDG_CONFIG_HOME/feh/themes", "~/.config/feh/themes"]
+windows = []
+
+[[tools]]
+display_name = "Mako (Wayland notification daemon)"
+name = "mako"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/mako/config", "~/.config/mako/config"]
+macos = []
+windows = []
+
+[[tools]]
+display_name = "PostgreSQL (psql)"
+name = "psql"
+env_var = "PSQLRC"
+[tools.paths]
+linux = ["$PSQLRC", "~/.psqlrc", "$XDG_CONFIG_HOME/psql/psqlrc", "~/.config/psql/psqlrc"]
+macos = ["$PSQLRC", "~/.psqlrc", "$XDG_CONFIG_HOME/psql/psqlrc", "~/.config/psql/psqlrc"]
+windows = ["%PSQLRC%", "%APPDATA%\\postgresql\\psqlrc.conf"]
+
+[[tools]]
+display_name = "MySQL / MariaDB"
+name = "mysql"
+env_var = ""
+[tools.paths]
+linux = ["~/.my.cnf"]
+macos = ["~/.my.cnf"]
+windows = ["%USERPROFILE%\\.my.cnf"]
+
+[[tools]]
+display_name = "redis-cli"
+name = "redis-cli"
+env_var = ""
+[tools.paths]
+linux = ["~/.redisclirc"]
+macos = ["~/.redisclirc"]
+windows = ["%USERPROFILE%\\.redisclirc"]
+
+[[tools]]
+display_name = "Delve (Go debugger)"
+name = "dlv"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/dlv/config.yml", "~/.config/dlv/config.yml", "~/.dlv/config.yml"]
+macos = ["$XDG_CONFIG_HOME/dlv/config.yml", "~/.config/dlv/config.yml", "~/.dlv/config.yml"]
+windows = ["%USERPROFILE%\\.dlv\\config.yml"]
+
+[[tools]]
+display_name = "Waybar"
+name = "waybar"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/waybar/config", "~/.config/waybar/config", "~/.config/waybar/config.jsonc"]
+macos = []
+windows = []
+
+[[tools]]
+display_name = "Polybar"
+name = "polybar"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/polybar/config", "$XDG_CONFIG_HOME/polybar/config.ini", "~/.config/polybar/config", "~/.config/polybar/config.ini"]
+macos = []
+windows = []
+
+[[tools]]
+display_name = "Dunst (notification daemon)"
+name = "dunst"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/dunst/dunstrc", "~/.config/dunst/dunstrc"]
+macos = []
+windows = []
+
+[[tools]]
+display_name = "i3 Window Manager"
+name = "i3"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/i3/config", "~/.config/i3/config", "~/.i3/config"]
+macos = []
+windows = []
+
+[[tools]]
+display_name = "Sway"
+name = "sway"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/sway/config", "~/.config/sway/config", "~/.sway/config", "~/.i3/config", "$XDG_CONFIG_HOME/i3/config", "~/.config/i3/config"]
+macos = []
+windows = []
+
+[[tools]]
+display_name = "bspwm"
+name = "bspwm"
+env_var = ""
+[tools.paths]
+linux = ["~/.config/bspwm/bspwmrc"]
+macos = []
+windows = []
+
+[[tools]]
+display_name = "Awesome WM"
+name = "awesome"
+env_var = ""
+[tools.paths]
+linux = ["~/.config/awesome/rc.lua"]
+macos = []
+windows = []
+
+[[tools]]
+display_name = "Hyprland"
+name = "hyprland"
+env_var = ""
+[tools.paths]
+linux = ["~/.config/hypr/hyprland.conf"]
+macos = []
+windows = []
+
+[[tools]]
+display_name = "Qtile"
+name = "qtile"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/qtile/config.py", "~/.config/qtile/config.py"]
+macos = []
+windows = []
+
+[[tools]]
+display_name = "XMonad"
+name = "xmonad"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/xmonad/xmonad.hs", "~/.config/xmonad/xmonad.hs", "~/.xmonad/xmonad.hs"]
+macos = []
+windows = []
+
+[[tools]]
+display_name = "rofi"
+name = "rofi"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/rofi/config.rasi", "~/.config/rofi/config.rasi"]
+macos = []
+windows = []
+
+[[tools]]
+display_name = "wofi"
+name = "wofi"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/wofi/config", "~/.config/wofi/config"]
+macos = []
+windows = []
+
+[[tools]]
+display_name = "fuzzel"
+name = "fuzzel"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/fuzzel/fuzzel.ini", "~/.config/fuzzel/fuzzel.ini"]
+macos = []
+windows = []
+

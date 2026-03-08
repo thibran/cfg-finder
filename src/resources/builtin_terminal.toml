@@ -1,0 +1,92 @@
+# Terminal multiplexers and terminal emulators.
+
+[[tools]]
+display_name = "tmux"
+name = "tmux"
+env_var = ""
+[tools.paths]
+linux = ["~/.tmux.conf", "~/.config/tmux/tmux.conf"]
+macos = ["~/.tmux.conf", "~/.config/tmux/tmux.conf"]
+windows = ["~/.tmux.conf"]
+
+[[tools]]
+display_name = "GNU Screen"
+name = "screen"
+env_var = ""
+[tools.paths]
+linux = ["~/.screenrc"]
+macos = ["~/.screenrc"]
+windows = ["~/.screenrc"]
+
+[[tools]]
+display_name = "Zellij"
+name = "zellij"
+env_var = "ZELLIJ_CONFIG_DIR"
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/zellij/config.kdl", "~/.config/zellij/config.kdl"]
+macos = ["$XDG_CONFIG_HOME/zellij/config.kdl", "~/.config/zellij/config.kdl"]
+windows = ["%APPDATA%\\zellij\\config.kdl"]
+
+[[tools]]
+display_name = "Alacritty"
+name = "alacritty"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/alacritty/alacritty.toml", "~/.config/alacritty/alacritty.toml", "~/.alacritty.toml"]
+macos = ["$XDG_CONFIG_HOME/alacritty/alacritty.toml", "~/.config/alacritty/alacritty.toml", "~/.alacritty.toml"]
+windows = ["%APPDATA%\\alacritty\\alacritty.toml"]
+
+[[tools]]
+display_name = "WezTerm"
+name = "wezterm"
+env_var = "WEZTERM_CONFIG_FILE"
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/wezterm/wezterm.lua", "~/.config/wezterm/wezterm.lua", "~/.wezterm.lua"]
+macos = ["$XDG_CONFIG_HOME/wezterm/wezterm.lua", "~/.config/wezterm/wezterm.lua", "~/.wezterm.lua"]
+windows = ["%USERPROFILE%\\.wezterm.lua"]
+
+[[tools]]
+display_name = "Kitty"
+name = "kitty"
+env_var = "KITTY_CONFIG_DIRECTORY"
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/kitty/kitty.conf", "~/.config/kitty/kitty.conf"]
+macos = ["$XDG_CONFIG_HOME/kitty/kitty.conf", "~/.config/kitty/kitty.conf"]
+windows = ["%USERPROFILE%\\.config\\kitty\\kitty.conf"]
+
+[[tools]]
+display_name = "Ghostty"
+name = "ghostty"
+env_var = "GHOSTTY_CONFIG"
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/ghostty/config", "~/.config/ghostty/config"]
+macos = ["~/Library/Application Support/com.mitchellh.ghostty/config", "$XDG_CONFIG_HOME/ghostty/config", "~/.config/ghostty/config"]
+windows = ["%APPDATA%\\ghostty\\config"]
+
+[[tools]]
+display_name = "Konsole"
+name = "konsole"
+env_var = ""
+[tools.paths]
+linux = ["~/.config/konsolerc"]
+macos = []
+windows = []
+
+[[tools]]
+display_name = "Terminator"
+name = "terminator"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/terminator/config", "~/.config/terminator/config"]
+macos = []
+windows = []
+
+[[tools]]
+display_name = "Xfce Terminal"
+name = "xfce4-terminal"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/xfce4/terminal/terminalrc", "~/.config/xfce4/terminal/terminalrc"]
+macos = []
+windows = []
+

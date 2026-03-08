@@ -1,0 +1,57 @@
+# Version control systems and related tools.
+
+[[tools]]
+display_name = "Git"
+name = "git"
+env_var = "GIT_CONFIG"
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/git/config", "~/.config/git/config", "~/.gitconfig"]
+macos = ["$XDG_CONFIG_HOME/git/config", "~/.config/git/config", "~/.gitconfig"]
+windows = ["%USERPROFILE%\\.config\\git\\config", "%USERPROFILE%\\.gitconfig"]
+
+[[tools]]
+display_name = "Jujutsu"
+name = "jujutsu"
+short = "jj"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/jj/config.toml", "~/.config/jj/config.toml", "~/.jjconfig.toml"]
+macos = ["$XDG_CONFIG_HOME/jj/config.toml", "~/.config/jj/config.toml", "~/.jjconfig.toml"]
+windows = ["%APPDATA%\\jj\\config.toml", "%USERPROFILE%\\.jjconfig.toml"]
+
+[[tools]]
+display_name = "Subversion"
+name = "svn"
+env_var = ""
+[tools.paths]
+linux = ["~/.subversion/config"]
+macos = ["~/.subversion/config"]
+windows = ["%APPDATA%\\Subversion\\config"]
+
+[[tools]]
+display_name = "Mercurial"
+name = "hg"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/hg/hgrc", "~/.config/hg/hgrc", "~/.hgrc"]
+macos = ["$XDG_CONFIG_HOME/hg/hgrc", "~/.config/hg/hgrc", "~/.hgrc"]
+windows = ["%USERPROFILE%\\.hgrc", "%USERPROFILE%\\Mercurial.ini"]
+
+[[tools]]
+display_name = "Fossil SCM"
+name = "fossil"
+env_var = ""
+[tools.paths]
+linux = ["~/.fossil"]
+macos = ["~/.fossil"]
+windows = ["%LOCALAPPDATA%\\_fossil"]
+
+[[tools]]
+display_name = "GitUI"
+name = "gitui"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/gitui/key_config.ron", "~/.config/gitui/key_config.ron"]
+macos = ["$XDG_CONFIG_HOME/gitui/key_config.ron", "~/.config/gitui/key_config.ron"]
+windows = ["%APPDATA%\\gitui\\key_config.ron"]
+

@@ -1,0 +1,167 @@
+# Text editors and IDE-like CLI tools.
+
+[[tools]]
+display_name = "Vim"
+name = "vim"
+env_var = "VIMINIT"
+[tools.paths]
+linux = ["~/.vimrc"]
+macos = ["~/.vimrc"]
+windows = ["%USERPROFILE%\\_vimrc", "%USERPROFILE%\\.vimrc"]
+
+[[tools]]
+display_name = "Neovim"
+name = "neovim"
+short = "nvim"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/nvim/init.lua", "~/.config/nvim/init.lua", "$XDG_CONFIG_HOME/nvim/init.vim", "~/.config/nvim/init.vim"]
+macos = ["$XDG_CONFIG_HOME/nvim/init.lua", "~/.config/nvim/init.lua", "$XDG_CONFIG_HOME/nvim/init.vim", "~/.config/nvim/init.vim"]
+windows = ["%LOCALAPPDATA%\\nvim\\init.lua", "%LOCALAPPDATA%\\nvim\\init.vim"]
+
+[[tools]]
+display_name = "Helix Editor"
+name = "helix"
+short = "hx"
+env_var = ""
+[tools.paths]
+linux = ["~/.config/helix/config.toml"]
+macos = ["~/.config/helix/config.toml", "~/Library/Application Support/helix/config.toml"]
+windows = ["%APPDATA%\\helix\\config.toml"]
+
+[[tools]]
+display_name = "Emacs"
+name = "emacs"
+env_var = "EMACSDIR"
+[tools.paths]
+linux = ["~/.emacs", "~/.emacs.d/init.el", "~/.config/emacs/init.el"]
+macos = ["~/.emacs", "~/.emacs.d/init.el", "~/.config/emacs/init.el"]
+windows = ["%APPDATA%\\emacs\\.emacs", "%USERPROFILE%\\.emacs.d\\init.el"]
+
+[[tools]]
+display_name = "Kakoune"
+name = "kakoune"
+short = "kak"
+env_var = ""
+[tools.paths]
+linux = ["~/.config/kak/kakrc", "~/.kakrc"]
+macos = ["~/.config/kak/kakrc", "~/.kakrc"]
+windows = ["~/.config/kak/kakrc"]
+
+[[tools]]
+display_name = "Micro"
+name = "micro"
+env_var = ""
+[tools.paths]
+linux = ["~/.config/micro/settings.json"]
+macos = ["~/Library/Application Support/micro/settings.json", "~/.config/micro/settings.json"]
+windows = ["%APPDATA%\\micro\\settings.json"]
+
+[[tools]]
+display_name = "Lapce"
+name = "lapce"
+env_var = ""
+[tools.paths]
+linux = ["~/.config/lapce/settings.toml"]
+macos = ["~/Library/Application Support/lapce/settings.toml", "~/.config/lapce/settings.toml"]
+windows = ["%APPDATA%\\lapce\\settings.toml"]
+
+[[tools]]
+display_name = "GNU nano"
+name = "nano"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/nano/nanorc", "~/.config/nano/nanorc", "~/.nanorc"]
+macos = ["$XDG_CONFIG_HOME/nano/nanorc", "~/.config/nano/nanorc", "~/.nanorc"]
+windows = ["%USERPROFILE%\\.nanorc"]
+
+[[tools]]
+display_name = "Joe's Own Editor"
+name = "joe"
+env_var = ""
+[tools.paths]
+linux = ["~/.joerc"]
+macos = ["~/.joerc"]
+windows = ["%USERPROFILE%\\.joerc"]
+
+[[tools]]
+display_name = "mg (micro GNU Emacs)"
+name = "mg"
+env_var = ""
+[tools.paths]
+linux = ["~/.mg"]
+macos = ["~/.mg"]
+windows = ["%USERPROFILE%\\.mg"]
+
+[[tools]]
+display_name = "Jove"
+name = "jove"
+env_var = ""
+[tools.paths]
+linux = ["~/.joverc"]
+macos = ["~/.joverc"]
+windows = ["%USERPROFILE%\\.joverc"]
+
+[[tools]]
+display_name = "Vis"
+name = "vis"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/vis/visrc.lua", "~/.config/vis/visrc.lua"]
+macos = ["$XDG_CONFIG_HOME/vis/visrc.lua", "~/.config/vis/visrc.lua"]
+windows = ["%USERPROFILE%\\.config\\vis\\visrc.lua"]
+
+[[tools]]
+display_name = "JED"
+name = "jed"
+env_var = ""
+[tools.paths]
+linux = ["~/.jedrc", "~/.jed/.jedrc"]
+macos = ["~/.jedrc", "~/.jed/.jedrc"]
+windows = ["%USERPROFILE%\\.jedrc"]
+
+[[tools]]
+display_name = "Zed Editor"
+name = "zed"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/zed/settings.json", "~/.config/zed/settings.json"]
+macos = ["$XDG_CONFIG_HOME/zed/settings.json", "~/.config/zed/settings.json"]
+windows = ["%LOCALAPPDATA%\\Zed\\settings.json"]
+
+[[tools]]
+display_name = "VS Code"
+name = "code"
+env_var = ""
+[tools.paths]
+linux = ["~/.config/Code/User/settings.json"]
+macos = ["~/Library/Application Support/Code/User/settings.json"]
+windows = ["%APPDATA%\\Code\\User\\settings.json"]
+
+[[tools]]
+display_name = "Code - OSS"
+name = "code-oss"
+env_var = ""
+[tools.paths]
+linux = ["~/.config/Code - OSS/User/settings.json"]
+macos = []
+windows = []
+
+[[tools]]
+display_name = "Cursor"
+name = "cursor"
+env_var = ""
+[tools.paths]
+linux = ["~/.config/Cursor/User/settings.json"]
+macos = ["~/Library/Application Support/Cursor/User/settings.json"]
+windows = ["%APPDATA%\\Cursor\\User\\settings.json"]
+
+[[tools]]
+display_name = "Sublime Text"
+name = "sublime-text"
+env_var = ""
+[tools.paths]
+linux = ["~/.config/sublime-text-3/Packages/User/Preferences.sublime-settings"]
+macos = ["~/Library/Application Support/Sublime Text 3/Packages/User/Preferences.sublime-settings"]
+windows = ["%APPDATA%\\Sublime Text 3\\Packages\\User\\Preferences.sublime-settings"]
+
