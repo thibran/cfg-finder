@@ -223,12 +223,8 @@ fn run_open(
         std::process::exit(1);
     }
 
-    let config_path = paths::config_file_path()?;
-    let config = if config_path.exists() {
-        config::load_config(&config_path)
-    } else {
-        config::Config::default()
-    };
+    let config_path = config::ensure_config_file()?;
+    let config = config::load_config(&config_path);
     let empty_builtin: std::collections::HashMap<String, builtin::ToolEntry> =
         std::collections::HashMap::new();
     let active_builtin: &std::collections::HashMap<String, builtin::ToolEntry> = if config.builtins
@@ -468,12 +464,8 @@ fn run_show(
     json_flag: bool,
     verbose: bool,
 ) -> Result<()> {
-    let config_path = paths::config_file_path()?;
-    let config = if config_path.exists() {
-        config::load_config(&config_path)
-    } else {
-        config::Config::default()
-    };
+    let config_path = config::ensure_config_file()?;
+    let config = config::load_config(&config_path);
     let empty_builtin: std::collections::HashMap<String, builtin::ToolEntry> =
         std::collections::HashMap::new();
     let active_builtin: &std::collections::HashMap<String, builtin::ToolEntry> = if config.builtins
