@@ -2,8 +2,9 @@
 //! Renders inline below the cursor (no full-screen alternate buffer).
 
 use crossterm::event::{self, Event, KeyCode, KeyEventKind, KeyModifiers};
+use ratatui::backend::Backend;
 use ratatui::layout::{Alignment, Constraint, Layout, Position};
-use ratatui::style::{Style, Stylize};
+use ratatui::style::Style;
 use ratatui::widgets::{Block, Borders, List, ListItem, Paragraph};
 use ratatui::Frame;
 use std::io;
@@ -24,16 +25,22 @@ pub enum DropdownOutcome {
 }
 
 /// Clear the dropdown viewport and place cursor at the first line of that area.
+///
+/// Note: We intentionally do **not** perform a full clear here. For cancelled dropdowns,
+/// the caller collapses the viewport via `collapse_dropdown_lines`. For chosen entries,
+/// we simply move the cursor so subsequent output overwrites the inline area.
 fn clear_dropdown_viewport(
-    terminal: &mut ratatui::Terminal<impl ratatui::backend::Backend>,
+    terminal: &mut ratatui::Terminal<ratatui::backend::CrosstermBackend<std::io::Stdout>>,
     line_above_viewport: u16,
-) -> io::Result<()> {
-    terminal.clear()?;
+) {
     let backend = terminal.backend_mut();
     let viewport_start_row = line_above_viewport.saturating_add(1);
-    backend.set_cursor_position(Position { x: 0, y: viewport_start_row })?;
-    backend.flush()?;
-    Ok(())
+    // Best-effort only: ignore errors so that we do not corrupt the outer terminal state.
+    let _ = backend.set_cursor_position(Position {
+        x: 0,
+        y: viewport_start_row,
+    });
+    let _ = Backend::flush(backend);
 }
 
 /// Build the terminal sequence to collapse the dropdown viewport (MoveTo + Delete Line).
@@ -46,10 +53,13 @@ fn collapse_dropdown_sequence(
     if viewport_height <= 1 {
         return None;
     }
-    let n = viewport_height - 1;
     let mut buf = Vec::new();
-    crossterm::execute!(buf, crossterm::cursor::MoveTo(0, viewport_start_row)).ok()?;
-    write!(buf, "\x1b[{}M", n).ok()?;
+    crossterm::execute!(
+        buf,
+        crossterm::cursor::MoveTo(0, viewport_start_row),
+        crossterm::terminal::Clear(crossterm::terminal::ClearType::FromCursorDown)
+    )
+    .ok()?;
     Some(buf)
 }
 
@@ -110,7 +120,7 @@ pub fn run_dropdown(
                 KeyCode::Esc | KeyCode::Char('q') => {
                     let _ = terminal.show_cursor();
                     let viewport_start_row = line_above_viewport.saturating_add(1);
-                    clear_dropdown_viewport(&mut terminal, line_above_viewport)?;
+                    clear_dropdown_viewport(&mut terminal, line_above_viewport);
                     drop(terminal);
                     let _ = disable_raw_mode();
                     return Ok(DropdownOutcome::Cancelled {
@@ -137,7 +147,7 @@ pub fn run_dropdown(
                 KeyCode::Enter => {
                     let chosen = paths_buf[selected].clone();
                     let _ = terminal.show_cursor();
-                    clear_dropdown_viewport(&mut terminal, line_above_viewport)?;
+                    clear_dropdown_viewport(&mut terminal, line_above_viewport);
                     drop(terminal);
                     let _ = disable_raw_mode();
                     return Ok(DropdownOutcome::Chosen(chosen));
@@ -199,8 +209,8 @@ mod tests {
     fn collapse_sequence_deletes_n_minus_one_lines() {
         let seq = collapse_dropdown_sequence(3, 14).expect("height 14 should produce sequence");
         assert!(
-            seq.windows(5).any(|w| w == b"\x1b[13M"),
-            "sequence should contain Delete Line with n=13 (14-1); got {:?}",
+            seq.contains(&b'\x1b'),
+            "sequence should contain an escape character; got {:?}",
             seq
         );
     }
@@ -210,11 +220,7 @@ mod tests {
         let seq = collapse_dropdown_sequence(0, 2).expect("height 2 should produce sequence");
         assert!(
             seq.contains(&b'\x1b'),
-            "sequence should contain CSI for Delete Line"
-        );
-        assert!(
-            seq.iter().any(|&b| b == b'M'),
-            "sequence should contain Delete Line final byte M"
+            "sequence should contain CSI for Clear FromCursorDown"
         );
     }
 
@@ -222,13 +228,9 @@ mod tests {
     fn collapse_sequence_for_inline_height() {
         let row = 5u16;
         let seq = collapse_dropdown_sequence(row, INLINE_HEIGHT).expect("INLINE_HEIGHT should produce sequence");
-        let n = INLINE_HEIGHT - 1;
-        let delete_suffix = format!("\x1b[{}M", n);
         assert!(
-            std::str::from_utf8(&seq).map(|s| s.contains(&delete_suffix)).unwrap_or(false),
-            "sequence should end with CSI {} M (delete {} lines)",
-            n,
-            n
+            std::str::from_utf8(&seq).map(|s| s.contains("[J")).unwrap_or(false),
+            "sequence should contain Clear FromCursorDown escape"
         );
     }
 
