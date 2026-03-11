@@ -2,10 +2,10 @@
 //! Run the binary and assert exit codes and stderr; use temp dir for config isolation.
 
 use std::process::Command;
-use std::env;
 
-fn cfg_bin() -> String {
-    env::var("CARGO_BIN_EXE_cfg").unwrap_or_else(|_| "target/debug/cfg".to_string())
+fn cfg_bin() -> &'static str {
+    option_env!("CARGO_BIN_EXE_cfg")
+        .expect("CARGO_BIN_EXE_cfg not set; run tests via `cargo test`")
 }
 
 #[test]
