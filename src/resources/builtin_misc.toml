@@ -55,6 +55,16 @@ macos = ["~/.config/htop/htoprc"]
 windows = ["~/.config/htop/htoprc"]
 
 [[tools]]
+display_name = "bottom (btm)"
+name = "bottom"
+short = "btm"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/bottom/bottom.toml", "~/.config/bottom/bottom.toml"]
+macos = ["$XDG_CONFIG_HOME/bottom/bottom.toml", "~/.config/bottom/bottom.toml"]
+windows = ["%APPDATA%\\bottom\\bottom.toml"]
+
+[[tools]]
 display_name = "jq"
 name = "jq"
 env_var = ""
@@ -336,6 +346,24 @@ macos = ["~/.my.cnf"]
 windows = ["%USERPROFILE%\\.my.cnf"]
 
 [[tools]]
+display_name = "SQLite"
+name = "sqlite3"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/sqlite3/sqliterc", "~/.sqliterc"]
+macos = ["$XDG_CONFIG_HOME/sqlite3/sqliterc", "~/.sqliterc"]
+windows = ["%USERPROFILE%\\.sqliterc"]
+
+[[tools]]
+display_name = "diredit"
+name = "de"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/diredit/diredit.toml", "~/.config/diredit/diredit.toml"]
+macos = ["$XDG_CONFIG_HOME/diredit/diredit.toml", "~/Library/Application Support/diredit/diredit.toml"]
+windows = ["%APPDATA%\\diredit\\diredit.toml"]
+
+[[tools]]
 display_name = "redis-cli"
 name = "redis-cli"
 env_var = ""
@@ -386,6 +414,15 @@ name = "i3"
 env_var = ""
 [tools.paths]
 linux = ["$XDG_CONFIG_HOME/i3/config", "~/.config/i3/config", "~/.i3/config"]
+macos = []
+windows = []
+
+[[tools]]
+display_name = "i3status"
+name = "i3status"
+env_var = ""
+[tools.paths]
+linux = ["$XDG_CONFIG_HOME/i3status/config", "~/.config/i3status/config", "~/.i3status.conf"]
 macos = []
 windows = []
 
