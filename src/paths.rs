@@ -36,6 +36,12 @@ pub fn config_file_path() -> Result<PathBuf> {
                 .context("HOME or XDG_CONFIG_HOME not set")?;
             config_home.join("cfg-finder").join("cfg-finder.toml")
         }
+        "windows" => {
+            let base = std::env::var_os("APPDATA")
+                .or_else(|| std::env::var_os("XDG_CONFIG_HOME"))
+                .context("APPDATA or XDG_CONFIG_HOME not set")?;
+            PathBuf::from(base).join("cfg-finder").join("cfg-finder.toml")
+        }
         _ => {
             let dirs = directories::ProjectDirs::from("", "", "cfg-finder")
                 .context("could not determine config directory")?;

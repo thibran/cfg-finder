@@ -3,7 +3,7 @@
 /// Strip path (last component only), strip .exe on Windows, lowercase.
 pub fn normalize_bin(input: &str) -> String {
     let name = input
-        .rsplit(std::path::MAIN_SEPARATOR)
+        .rsplit(|c| c == '/' || c == '\\')
         .next()
         .unwrap_or(input);
     let name = if std::env::consts::OS == "windows" && name.to_lowercase().ends_with(".exe") {
