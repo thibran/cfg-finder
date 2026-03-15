@@ -1,6 +1,7 @@
 //! Resolution pipeline: env -> user toml -> tool env -> built-in -> config_roots -> platform (steps 5-6).
 
 use crate::alias;
+use crate::binary_filter;
 use crate::builtin;
 use crate::config::Config;
 use crate::normalize;
@@ -90,6 +91,8 @@ pub fn resolve(
     }
     // Exclude our own config dir so e.g. "cfg show fd" does not list cfg-finder.toml
     out.retain(|(p, _)| !paths::is_cfg_finder_config_path(p));
+    // Exclude binary/data files; only show text/config files
+    out.retain(|(p, _)| binary_filter::is_config_or_text_file(p));
     Ok(out)
 }
 

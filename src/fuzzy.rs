@@ -295,7 +295,7 @@ pub fn config_files_in_dir(dir: &Path, verbose: bool) -> Vec<std::path::PathBuf>
             continue;
         }
         let path = entry.path().to_path_buf();
-        if path.is_file() {
+        if path.is_file() && crate::binary_filter::is_config_or_text_file(&path) {
             out.push(path);
         }
     }

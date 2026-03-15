@@ -1,5 +1,6 @@
 mod alias;
 mod args;
+mod binary_filter;
 mod builtin;
 mod config;
 mod editor;
